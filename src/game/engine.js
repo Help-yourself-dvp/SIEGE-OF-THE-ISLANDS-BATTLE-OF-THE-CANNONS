@@ -312,7 +312,7 @@ export class GameEngine {
       group.add(side)
 
       const top = new THREE.Mesh(this._track(new THREE.CylinderGeometry(radius, radius, 0.32, 22)), topMat)
-      top.position.set(x, GROUND_Y + 0.16, 0)
+      top.position.set(x, GROUND_Y - 0.16, 0)
       top.receiveShadow = true
       group.add(top)
 
@@ -341,7 +341,7 @@ export class GameEngine {
 
     // — ПАЛЬМЫ (тропики)
     if (biome === 'tropic') {
-      const palmAt = (x, z, s = 1) => this.scene.add(this._makePalm(x, GROUND_Y + 0.3, z, s))
+      const palmAt = (x, z, s = 1) => this.scene.add(this._makePalm(x, GROUND_Y, z, s))
       palmAt(-17.5, -3.6, 1.15); palmAt(-9.8, 3.4, 0.95); palmAt(-11.5, -4.6, 0.8)
       palmAt(17.6, 4.6, 1.1); palmAt(18.6, -3.2, 0.9); palmAt(9.7, -5.2, 0.85)
     }
@@ -524,7 +524,7 @@ export class GameEngine {
 
   // ═══════════════ ПУШКА ═══════════════
   _buildCannon() {
-    const base = new THREE.Vector3(-13.5, GROUND_Y + 0.32, 0)
+    const base = new THREE.Vector3(-13.5, GROUND_Y, 0)
     this.cannonBase = base
     this.pivotOffset = new THREE.Vector3(0, 1.12, 0)
 
